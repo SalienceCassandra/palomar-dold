@@ -17,7 +17,9 @@ concurrency:
 jobs:
   comparator:
     name: Check sources, metadata and proofs
-    runs-on: ubuntu-24.04
+    # This runner allows unprivileged Bubblewrap without changing host policy.
+    # Recheck the available Linux images before the 22.04 runner is retired.
+    runs-on: ubuntu-22.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
