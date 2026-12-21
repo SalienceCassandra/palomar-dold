@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp observation exponents for bounded signed Dold sequences"
+  description: >-
+    How few entries determine a bounded signed Dold sequence, and how far
+    out must one read? For a known absolute bound D, one fixed set of
+    D^(2/3+o(1)) positive indices distinguishes every pair of sequences
+    and has largest index H with log H = D^(1/3+o(1)). Deterministic
+    adaptive strategies using exact integer observations face the same
+    lower bound on the count exponent. At that count exponent, even the
+    constant input −D forces the lower bound on the logarithmic horizon
+    exponent.
+  authors: ["Cassandra Gustafson"]
+  responsible_maintainers: ["Cassandra Gustafson"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11A25"]
+
+sources:
+  - title: "Sharp Simultaneous Bounds for Observation Complexity and Query Horizon in Bounded Dold Sequences"
+    authors: ["Cassandra Gustafson"]
+    id: "https://github.com/SalienceCassandra/dold-reconstruction/blob/689586ac3ba7c023be373e4a95f79fe0fa0d67d7/research/Dold_Reconstruction.tex"
+    type: "preprint"
+    location: "19 December 2026, Section 1, Theorems 1 and 2 and the discussion following Theorem 2"
+    relationship: "formalizes"
+    note: >-
+      Private manuscript. Selected results on simultaneous identification,
+      adaptive query count and the horizon exponent on one input. The AI
+      contributions to the manuscript and proofs are detailed below.
+  - title: "Dold sequences, periodic points, and dynamics"
+    authors: ["Jakub Byszewski", "Grzegorz Graff", "Thomas Ward"]
+    type: "article"
+    id: "https://doi.org/10.1112/blms.12531"
+    location: "Bulletin of the London Mathematical Society 53 (2021), 1263–1298, Proposition 2.7 and Lemma 2.8"
+    relationship: "background"
+    note: "Divisor representation, finite support and periodicity of bounded Dold sequences."
+  - title: "Optimal Query Complexity for Reconstructing Hypergraphs"
+    authors: ["Nader H. Bshouty", "Hanna Mazzawi"]
+    type: "paper"
+    id: "https://doi.org/10.4230/LIPIcs.STACS.2010.2496"
+    location: "STACS 2010, LIPIcs 5, 143–154, Theorem 3.1"
+    relationship: "background"
+    note: "Comparison with additive subset queries on weighted hypergraphs of constant rank."
+  - title: "Adaptive Sparse Möbius Transforms for Learning Polynomials"
+    authors: ["Yigit Efe Erginbas", "Justin Singh Kang", "Elizabeth Polito", "Kannan Ramchandran"]
+    type: "preprint"
+    id: "https://arxiv.org/abs/2602.06246"
+    location: "arXiv:2602.06246 (2026), Assumption 1"
+    relationship: "background"
+    note: "Comparison with sparse recovery under a hypothesis that rules out cancellation."
+
+related_formalizations:
+  - id: "https://github.com/SalienceCassandra/dold-reconstruction/tree/689586ac3ba7c023be373e4a95f79fe0fa0d67d7/research/Lean"
+    relationship: "adapts"
+    note: >-
+      Private Lean 4.19.0 supplement, itself based on Elastic Mathematics
+      edition 003. This repository ports the needed proof modules and
+      presents the adaptive bounds using positive queries and integer replies.
+  - id: "Elastic Mathematics, edition 003, Observation003"
+    relationship: "builds-on"
+    note: "Earlier private development of the Observation and ElasticMathematics modules, reused through the Dold supplement."
+
+status:
+  scope: >-
+    One fixed family attains the count and logarithmic horizon exponents
+    simultaneously. The two lower bounds apply to every deterministic
+    adaptive exact plan with a finite query budget. The advertised results
+    omit the full entropy statement and the sharper sum over distinct
+    indices in Theorem 2, including its series constant. They give no
+    running-time, randomized recovery or noise guarantees. Historical
+    priority is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "DoldSampling.simultaneous"
+      file: "Solution.lean"
+      sorry_count: 0
+    - declaration: "DoldSampling.adaptive_count"
+      file: "Solution.lean"
+      sorry_count: 0
+    - declaration: "DoldSampling.adaptive_horizon"
+      file: "Solution.lean"
+      sorry_count: 0
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT and Codex"
+      tool_setup: "Natural-language dialogue, literature searches, Lean 4, Mathlib and Lake."
+      prompting_notes: "Explore how many observations suffice, how large their indices must be, and formalize the bounds."
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Multiple agents, shell, web search, Lean 4.37.1, Mathlib, Lake and Palomar tooling."
+      prompting_notes: "Adapt the earlier Dold proofs and documentation for Palomar verification and publication standards."
+  spend_usd: "not tracked"
+  notes: >-
+    Cassandra Gustafson directed the research in natural language, chose
+    the questions and requested formalization. AI systems developed the
+    mathematical arguments, generated the Lean proofs, searched the
+    literature and wrote the exposition. Codex adapted the code and
+    statements and prepared this repository and its metadata. The earlier
+    records do not identify every underlying model revision.
+
+fidelity:
+  divergences: >-
+    The divisor expansion defines the class directly. Lean also allows
+    D = 0 and assigns every sequence the value zero at index zero, which
+    cannot be queried. The empty set has maximum zero. The asymptotic
+    statements use natural logarithms. The public adaptive plan may stop
+    early and records exact replies. A proved encoding translates it to the
+    internal finite alphabet with padding. The constant-input result uses
+    an elementary binomial coefficient bound to recover the exponent only.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    Development checks included local Lean compilation and an AI comparison
+    of the statements with the manuscript. No independent human mathematical
+    verification or peer review is reported.
+
+alignment:
+  namespace: "DoldSampling"
+  statements:
+    - source: "Theorem 1, simultaneous recovery"
+      lean: "DoldSampling.simultaneous"
+      module: "Solution"
+      status: "proved"
+      note: "The public statement retains existence and both limits. The proof selects minimizers of the joint score."
+    - source: "Theorem 1, deterministic adaptive count"
+      lean: "DoldSampling.adaptive_count"
+      module: "Solution"
+      status: "proved"
+      note: "The lower bound is uniform over all exact plans for sufficiently large D at every positive slack."
+    - source: "Horizon consequence of Theorem 2"
+      lean: "DoldSampling.adaptive_horizon"
+      module: "Solution"
+      status: "proved"
+      note: "For horizon slack ε the count slack is ε/2. Only the branch with every answer equal to −D is bounded."
+
+acknowledgements: "Lean, Mathlib, the Palomar template and Comparator, and the authors of the background works listed above."
